@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.yoan.cockpit.debug",
+      "sha256_cert_fingerprints": [
+        "5F:B8:A0:AA:F0:BF:5A:38:96:C3:A7:53:03:61:90:08:BB:31:49:E8:1F:24:F4:33:41:D7:DA:3B:70:53:C4:75"
+      ]
+    }
+  }
+]
