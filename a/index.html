@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Une invitation dans Trackilo</title>
+<meta property="og:title" content="Une invitation dans Trackilo">
+<meta property="og:description" content="Touche le lien pour ajouter ton ami dans l'application, ou la télécharger.">
+<meta property="og:image" content="https://trackilo.github.io/logo.png">
+<link rel="icon" href="../logo.png">
+<style>
+  :root { color-scheme: light dark; --bg: #F3F5F7; --text: #16202B; --soft: #4F5C69; --second: #E6EBF0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #10171F; --text: #F1F5F8; --soft: #B3C0CC; --second: #2A3846; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: flex; background: var(--bg); color: var(--text); font: 1.0625rem/1.5 system-ui, sans-serif; }
+  main { margin: auto; width: 100%; max-width: 26rem; padding: 2rem 1.25rem; }
+  img { width: 5rem; height: 5rem; border-radius: 1.25rem; }
+  h1 { overflow-wrap: anywhere; font-size: 1.75rem; line-height: 1.2; margin: 1.25rem 0 .5rem; }
+  p { margin: 0; color: var(--soft); }
+  a { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; margin-top: .75rem; padding: .5rem 1rem; border-radius: 1rem; font-weight: 600; text-align: center; text-decoration: none; background: var(--second); color: var(--text); }
+  a.main { margin-top: 1.75rem; background: #FFC21A; color: #16202B; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .note { margin-top: 1.25rem; font-size: .9375rem; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../logo.png" alt="">
+  <h1 id="title">Un ami t'invite dans Trackilo</h1>
+  <p id="text">Si tu as déjà l'application, ouvre-la ici. Sinon, télécharge-la, puis touche de nouveau le lien reçu pour l'ajouter.</p>
+  <a class="main" id="open" href="trackilo://a">Ouvrir dans Trackilo</a>
+  <a id="download" href="../trackilo.apk" download>Télécharger l'application</a>
+  <p class="note" id="note">Pour Android 9 ou plus récent. Ton téléphone te demandera d'autoriser l'installation depuis ton navigateur.</p>
+</main>
+<script>
+  // Le pseudo est après le « # » : il reste sur le téléphone et n'arrive jamais sur ce site.
+  const content = location.hash.slice(1);
+  const open = document.getElementById("open");
+  const text = document.getElementById("text");
+  const invitation = /^([a-z0-9_.]{3,20})\/[0-9a-f-]{36}$/i.exec(content);
+  if (invitation) {
+    open.href = "trackilo://a?d=" + encodeURIComponent(content);
+    document.getElementById("title").textContent = invitation[1] + " t'invite dans Trackilo";
+  } else {
+    open.hidden = true;
+    document.getElementById("title").textContent = "Trackilo";
+    text.textContent = "Ce lien est incomplet. Demande à le recevoir de nouveau, ou télécharge l'application.";
+  }
+  if (!/Android/i.test(navigator.userAgent)) {
+    open.hidden = true;
+    document.getElementById("download").hidden = true;
+    text.textContent = "Trackilo existe seulement sur Android. Ouvre ce lien sur un téléphone Android.";
+    document.getElementById("note").hidden = true;
+  }
+</script>
+</body>
+</html>
